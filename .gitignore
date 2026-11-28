@@ -3,6 +3,10 @@ db.sqlite3
 __pycache__/
 
 .venv-lab08/
+.venv/
 .env
 /lab12/frontend/node_modules/
 /lab12/frontend/dist/
+/lab13/frontend/node_modules/
+/lab13/frontend/dist/
+/media/catalog/

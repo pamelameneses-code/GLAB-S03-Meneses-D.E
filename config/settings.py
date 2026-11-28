@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'movies',
     'news',
+    'catalog',
 ]
 
 MIDDLEWARE = [
@@ -35,7 +36,9 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-CORS_ALLOWED_ORIGINS = ['http://127.0.0.1:5190']
+CORS_ALLOWED_ORIGINS = ['http://127.0.0.1:5190', 'http://127.0.0.1:5191']
+if os.environ.get('LAB_ALLOWED_ORIGIN'):
+    CORS_ALLOWED_ORIGINS.append(os.environ['LAB_ALLOWED_ORIGIN'])
 CORS_URLS_REGEX = r'^/api/'
 
 ROOT_URLCONF = 'config.urls'
