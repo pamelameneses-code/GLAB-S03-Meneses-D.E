@@ -19,6 +19,8 @@ INSTALLED_APPS = [
     'library',
     'quiz',
     'rest_framework',
+    'rest_framework.authtoken',
+    'orders',
     'corsheaders',
     'movies',
     'news',
@@ -37,6 +39,7 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = ['http://127.0.0.1:5190', 'http://127.0.0.1:5191']
+CORS_ALLOWED_ORIGINS.append('http://127.0.0.1:5192')
 if os.environ.get('LAB_ALLOWED_ORIGIN'):
     CORS_ALLOWED_ORIGINS.append(os.environ['LAB_ALLOWED_ORIGIN'])
 CORS_URLS_REGEX = r'^/api/'
@@ -91,6 +94,7 @@ JAZZMIN_SETTINGS = {
     "hide_models": [],
     "show_ui_builder": False,
     "changeform_format": "horizontal_tabs",
+    "changeform_format_overrides": {"orders.order": "single"},
     "icons": {
         "auth.User": "fas fa-user",
         "auth.Group": "fas fa-users",
